@@ -23,3 +23,71 @@ Pooling layers are used to reduce the spatial dimensions (width and height) of t
 Flattening is the process of converting the 2D matrix of features (from the final pooling or convolutional layer) into a 1D vector.
 *   This vector is then fed into a fully connected neural network (Dense layers) for the final classification or regression task.
 *   It serves as the bridge between the convolutional/pooling layers (feature extraction) and the fully connected layers (classification).
+
+## 6. CNN Architecture Flow Diagram
+
+```mermaid
+graph LR
+    A[Input Image] --> B[Convolution Layer]
+    B --> C[ReLU Activation]
+    C --> D[Pooling Layer]
+    D --> E[Flattening]
+    E --> F[Fully Connected Layer]
+    F --> G[Output Layer / Prediction]
+    
+    style A fill:#f9f,stroke:#333,stroke-width:2px
+    style G fill:#9f9,stroke:#333,stroke-width:2px
+```
+
+## 7. Implementation Tools & Sample Code
+
+### Common Tools
+*   **TensorFlow / Keras:** High-level API for building and training deep learning models.
+*   **PyTorch:** Flexible deep learning framework favored by researchers.
+*   **OpenCV:** Library for image processing tasks (resizing, normalization) before feeding into CNNs.
+
+### Sample Code (using TensorFlow/Keras)
+Here is a basic example of how to define a simple CNN model for image classification.
+
+```python
+import tensorflow as tf
+from tensorflow.keras import layers, models
+
+def create_cnn_model(input_shape=(28, 28, 1), num_classes=10):
+    # 1. Initialize the model
+    model = models.Sequential()
+
+    # 2. Add Convolutional Layer
+    # 32 filters, 3x3 kernel, ReLU activation
+    model.add(layers.Conv2D(32, (3, 3), activation='relu', input_shape=input_shape))
+    
+    # 3. Add Max Pooling Layer
+    # Reduces spatial dimensions
+    model.add(layers.MaxPooling2D((2, 2)))
+
+    # 4. Add another Convolutional and Pooling Layer
+    model.add(layers.Conv2D(64, (3, 3), activation='relu'))
+    model.add(layers.MaxPooling2D((2, 2)))
+
+    # 5. Flatten the output
+    model.add(layers.Flatten())
+
+    # 6. Add Fully Connected (Dense) Layers
+    model.add(layers.Dense(64, activation='relu'))
+    
+    # 7. Output Layer
+    model.add(layers.Dense(num_classes, activation='softmax'))
+
+    return model
+
+# Create and view model summary
+model = create_cnn_model()
+model.summary()
+```
+
+## 8. Benefits of using CNN
+*   **Automatic Feature Learning:** CNNs automatically learn relevant features from images, eliminating the need for manual feature extraction.
+*   **Spatial Hierarchies:** They capture spatial hierarchies of patterns (e.g., edges -> shapes -> objects).
+*   **Parameter Sharing:** Convolutional filters share weights across the entire image, significantly reducing the number of parameters compared to fully connected networks.
+*   **Translation Invariance:** Pooling layers make the model robust to small translations and distortions in the input image.
+*   **High Accuracy:** State-of-the-art performance in image classification, object detection, and segmentation tasks.
